@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feh Dubs Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecff;--ink:#1b1340;--pink:#ff4f8b;--sun:#ffd23f;--teal:#17c3b2;--paper:#fff;--mut:#5d5784}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(var(--ink) 1px,transparent 1.5px) 0 0/22px 22px;background-blend-mode:soft-light}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.hero{padding:44px 0 22px}
+.hero h1{font:clamp(40px,11vw,92px)/.95 "Bowlby One",system-ui,sans-serif;letter-spacing:-.01em;text-transform:lowercase}
+.hero h1 span{display:inline-block;background:var(--sun);padding:0 .14em;border:3px solid var(--ink);border-radius:999px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+.hero p{max-width:34ch;font-size:19px;margin:18px 0 0;color:var(--mut)}
+nav.cats{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0 22px}
+.chip{font:700 15px "DM Sans",sans-serif;border:3px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.chip.on{background:var(--pink);color:#fff}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;padding-bottom:46px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
+.ph{display:grid;place-items:center;font-size:54px;background:var(--sun)}
+.card .b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{font-weight:700;color:var(--pink)}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.r b{font-size:20px}
+.btn{font:700 15px "DM Sans",sans-serif;display:inline-block;text-decoration:none;cursor:pointer;border:3px solid var(--ink);background:var(--teal);color:var(--ink);border-radius:999px;padding:8px 16px;box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{background:var(--paper)}
+.btn.del{background:var(--pink);color:#fff}
+.mut{color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0}
+footer{padding:26px 0 40px;color:var(--mut);font-size:14px}
+.box{max-width:420px;margin:40px auto;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.box.wide{max-width:760px}
+.box h2{font:24px "Bowlby One",sans-serif;margin-bottom:14px}
+.box h3{margin:26px 0 10px;font-size:19px}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,select,textarea{font:16px "DM Sans",sans-serif;border:3px solid var(--ink);border-radius:12px;padding:10px;background:#fff;color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px}
+label.chk{display:flex;align-items:center;gap:10px}
+.err{color:#c0153e;margin:0;font-weight:700}
+.row{display:flex;gap:12px;align-items:center;border-top:2px dashed var(--ink);padding:12px 0;flex-wrap:wrap}
+.row img,.row .th{width:52px;height:52px;border-radius:10px;border:2px solid var(--ink);object-fit:cover;background:var(--sun);display:grid;place-items:center}
+.row .i{flex:1;min-width:140px}
+.row .a{display:flex;gap:8px;flex-wrap:wrap}
+.row .a .btn{padding:6px 12px;font-size:14px}
+details{margin-top:20px}
+summary{font-weight:700;cursor:pointer}
+.pots{display:flex;gap:8px;flex-wrap:wrap}
+.pot{font:700 14px "DM Sans",sans-serif;text-decoration:none;border:3px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
+.pot.on{background:var(--pink);color:#fff}
+.pot:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.right{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 18px}
+.ev{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:14px;margin-bottom:20px}
+.ev .d{flex:none;min-width:74px;text-align:center;background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:8px;font-weight:700;text-transform:lowercase}
+.ev .d b{display:block;font:30px/1 "Bowlby One",sans-serif}
+.ev h3{font-size:20px}
+.ev p{margin:6px 0 0}
+.socs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding-bottom:46px}
+.soc{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:16px}
+.soc:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.soc span{font-size:30px}
+.hint{margin:0;font-weight:400;font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="mut" style="padding:40px 0">Carregando…</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL = 'https://fdhqefqalhvtgenxbtqq.supabase.co';
+const SB_KEY = 'sb_publishable_WBrWRaZ-0ZClS1K_kL9_dg_j0p47TME';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const CATS = ['Roupas', 'Bottons', 'Brinquedos', 'Acessórios'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+
+let products = [], events = [], socials = [];
+let settings = {store_name:'Feh Dubs Store', tagline:'Roupas, bottons e brinquedos para todas as idades', whatsapp:''};
+let cat = 'Todos', tab = 'produtos', admTab = 'loja';
+let editing = null, editAg = null, editSo = null;
+let dbErr = '', dbErr2 = '', cartOpen = false, cart = {};
+try { cart = JSON.parse(localStorage.getItem('fds_cart') || '{}'); } catch (e) {}
+const saveCart = () => { try { localStorage.setItem('fds_cart', JSON.stringify(cart)); } catch (e) {} };
+const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+
+const ICONS = {Instagram:'📸', WhatsApp:'💬', Facebook:'👍', TikTok:'🎵', YouTube:'▶️', Outro:'🔗'};
+const PLATS = Object.keys(ICONS);
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+const normUrl = v => {
+  v = (v || '').trim();
+  if (/^\+?[\d\s()-]{10,18}$/.test(v)) return 'https://wa.me/' + v.replace(/\D/g, '');
+  return /^https?:\/\//i.test(v) ? v : 'https://' + v;
+};
+
+async function load() {
+  const [p, s, a, so] = await Promise.all([
+    sb.from('products').select('*').order('created_at', {ascending:false}),
+    sb.from('settings').select('*').eq('id', 1).maybeSingle(),
+    sb.from('agenda').select('*').order('event_date', {ascending:true}).order('event_time', {ascending:true}),
+    sb.from('socials').select('*').order('created_at', {ascending:true})
+  ]);
+  dbErr = p.error ? 'A loja ainda não está conectada ao banco. Rode o arquivo supabase.sql no Supabase.' : '';
+  dbErr2 = (a.error || so.error) ? 'Agenda e redes sociais ainda não foram criadas no banco. Rode o arquivo supabase.sql no Supabase.' : '';
+  if (p.data) products = p.data;
+  if (s.data) settings = s.data;
+  if (a.data) events = a.data;
+  if (so.data) socials = so.data;
+}
+
+function render() {
+  document.title = settings.store_name;
+  const h = location.hash.slice(1);
+  if (h === 'admin') return admin();
+  tab = ['produtos', 'agenda', 'redes'].includes(h) ? h : 'produtos';
+  store();
+}
+addEventListener('hashchange', render);
+
+/* ---------- Loja pública ---------- */
+function store() {
+  const TABS = [['produtos', 'Produtos'], ['agenda', 'Agenda'], ['redes', 'Redes sociais']];
+  $('#app').innerHTML = `
+    <div class="top">
+      <nav class="pots" aria-label="Seções">
+        ${TABS.map(([k, n]) => `<a class="pot ${k === tab ? 'on' : ''}" href="#${k}">${n}</a>`).join('')}
+      </nav>
+      <div class="right">
+        <a class="btn ghost" href="#admin">Administração</a>
+        <button class="btn" id="cartbtn" aria-expanded="${cartOpen}">🛒 Carrinho (${cartCount()})</button>
+      </div>
+    </div>
+    ${cartOpen ? cartPanel() : ''}
+    <header class="hero">
+      <h1>${esc(settings.store_name).replace(/^(\S+)/, '<span>$1</span>')}</h1>
+      <p>${esc(settings.tagline)}</p>
+    </header>
+    ${tab === 'produtos' ? produtosView() : tab === 'agenda' ? agendaView() : redesView()}
+    <footer>© ${new Date().getFullYear()} ${esc(settings.store_name)}</footer>`;
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; store(); });
+  $('#cartbtn').onclick = () => { cartOpen = !cartOpen; store(); };
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    cart[b.dataset.add] = (cart[b.dataset.add] || 0) + 1; saveCart(); store();
+  });
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, n = (cart[id] || 0) + +b.dataset.q;
+    if (n > 0) cart[id] = n; else delete cart[id];
+    saveCart(); store();
+  });
+  if ($('#checkout')) $('#checkout').onclick = checkout;
+}
+
+function produtosView() {
+  const list = products.filter(p => p.active && (cat === 'Todos' || p.category === cat));
+  return `<nav class="cats" aria-label="Categorias">
+      ${['Todos', ...CATS].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}
+    </nav>
+    ${dbErr ? `<p class="err">${esc(dbErr)}</p>` : ''}
+    <main class="grid">${list.map(card).join('') || (dbErr ? '' : '<p class="mut">Ainda não há produtos nesta categoria. Volte em breve.</p>')}</main>`;
+}
+
+function agendaView() {
+  const today = new Date().toLocaleDateString('en-CA');
+  const list = events.filter(e => e.active && e.event_date >= today);
+  return `${dbErr2 ? `<p class="err">${esc(dbErr2)}</p>` : ''}
+    <main>${list.map(evCard).join('') || (dbErr2 ? '' : '<p class="mut">Nenhum evento marcado por enquanto. Volte em breve.</p>')}</main>`;
+}
+
+function evCard(e) {
+  const d = new Date(e.event_date + 'T00:00:00');
+  const mes = d.toLocaleDateString('pt-BR', {month:'short'}).replace('.', '');
+  const dia = d.toLocaleDateString('pt-BR', {weekday:'long'});
+  return `<article class="ev"><div class="d"><b>${d.getDate()}</b>${mes}</div>
+    <div><h3>${esc(e.title)}</h3>
+    <p class="mut">${dia}${e.event_time ? ' às ' + esc(String(e.event_time).slice(0, 5)) : ''}${e.location ? ' · ' + esc(e.location) : ''}</p>
+    ${e.description ? `<p>${esc(e.description)}</p>` : ''}</div></article>`;
+}
+
+function redesView() {
+  const list = socials.filter(x => x.active);
+  return `${dbErr2 ? `<p class="err">${esc(dbErr2)}</p>` : ''}
+    <main class="socs">${list.map(x => `<a class="soc" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><span aria-hidden="true">${ICONS[x.platform] || '🔗'}</span>${esc(x.label || x.platform)}</a>`).join('') || (dbErr2 ? '' : '<p class="mut">Nossas redes sociais aparecem aqui em breve.</p>')}</main>`;
+}
+
+function cartItems() {
+  return Object.entries(cart).map(([id, q]) => ({p: products.find(x => x.id === id), q})).filter(i => i.p);
+}
+
+function cartPanel() {
+  const items = cartItems(), total = items.reduce((a, i) => a + Number(i.p.price) * i.q, 0);
+  return `<section class="box" aria-label="Carrinho"><h2>Carrinho</h2>
+    ${items.map(i => `<div class="row"><div class="i"><b>${esc(i.p.name)}</b><br><span class="mut">${money(i.p.price)}</span></div>
+      <div class="a"><button class="btn ghost" data-q="-1" data-id="${i.p.id}" aria-label="Diminuir">−</button><b>${i.q}</b><button class="btn ghost" data-q="1" data-id="${i.p.id}" aria-label="Aumentar">+</button></div></div>`).join('') || '<p class="mut">Seu carrinho está vazio.</p>'}
+    ${items.length ? `<div class="r"><b>Total: ${money(total)}</b><button class="btn" id="checkout">Finalizar no WhatsApp</button></div>` : ''}
+  </section>`;
+}
+
+function checkout() {
+  const w = (settings.whatsapp || '').replace(/\D/g, '');
+  if (!w) return alert('A loja ainda não configurou o WhatsApp para receber pedidos.');
+  const items = cartItems(), total = items.reduce((a, i) => a + Number(i.p.price) * i.q, 0);
+  const msg = 'Olá! Quero fazer um pedido:\n' + items.map(i => `${i.q}x ${i.p.name} - ${money(i.p.price * i.q)}`).join('\n') + '\nTotal: ' + money(total);
+  open(`https://wa.me/${w}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+
+function card(p) {
+  return `<article class="card">
+    ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : '<div class="ph" aria-hidden="true">🧸</div>'}
+    <div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3>
+    ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+    <div class="r"><b>${money(p.price)}</b><button class="btn" data-add="${p.id}">Adicionar</button></div></div>
+  </article>`;
+}
+
+/* ---------- Painel administrativo (#admin) ---------- */
+const rowBtns = (id, active) => `<div class="a">
+  <button class="btn ghost" data-act="edit" data-id="${id}">Editar</button>
+  <button class="btn ghost" data-act="tog" data-id="${id}">${active ? 'Ocultar' : 'Mostrar'}</button>
+  <button class="btn del" data-act="del" data-id="${id}">Apagar</button></div>`;
+
+function bindRows(table, list, setEdit) {
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    const it = list.find(x => x.id === b.dataset.id);
+    if (b.dataset.act === 'edit') { setEdit(it); admin(); scrollTo(0, 0); return; }
+    let r;
+    if (b.dataset.act === 'tog') r = await sb.from(table).update({active:!it.active}).eq('id', it.id);
+    if (b.dataset.act === 'del') { if (!confirm('Apagar este item?')) return; r = await sb.from(table).delete().eq('id', it.id); }
+    if (r && r.error) return alert('Erro: ' + r.error.message);
+    await load(); admin();
+  });
+}
+
+async function saveRow(table, row, item, clear) {
+  const { error } = item ? await sb.from(table).update(row).eq('id', item.id) : await sb.from(table).insert(row);
+  if (error) return alert('Erro: ' + error.message);
+  clear(); await load(); admin();
+}
+
+function secLoja() {
+  return {html: `
+    <h3>Dados da loja</h3>
+    <form id="sf">
+      <label>Nome da loja<input name="store_name" value="${esc(settings.store_name)}" required></label>
+      <label>Frase de apresentação<input name="tagline" value="${esc(settings.tagline)}"></label>
+      <label>WhatsApp com DDD (só números, ex.: 5511999998888)<input name="whatsapp" inputmode="numeric" value="${esc(settings.whatsapp)}"></label>
+      <button class="btn">Salvar dados da loja</button>
+    </form>
+    <details><summary>Trocar senha</summary>
+      <form id="wf" style="margin-top:10px"><label>Nova senha (mínimo 8 caracteres)<input name="pw" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn">Trocar senha</button></form>
+    </details>`,
+  bind() {
+    $('#sf').onsubmit = async ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      const { error } = await sb.from('settings').update({store_name:f.get('store_name'), tagline:f.get('tagline'), whatsapp:f.get('whatsapp')}).eq('id', 1);
+      if (error) return alert('Erro: ' + error.message);
+      await load(); alert('Dados da loja salvos.'); admin();
+    };
+    $('#wf').onsubmit = async ev => {
+      ev.preventDefault();
+      const { error } = await sb.auth.updateUser({password:new FormData(ev.target).get('pw')});
+      alert(error ? 'Erro: ' + error.message : 'Senha trocada.'); if (!error) ev.target.reset();
+    };
+  }};
+}
+
+function secProdutos() {
+  const e = editing || {name:'', price:'', category:'Roupas', image_url:'', description:'', active:true};
+  return {html: `
+    <h3>${editing ? 'Editar produto' : 'Novo produto'}</h3>
+    <form id="pf">
+      <label>Nome<input name="name" value="${esc(e.name)}" required></label>
+      <label>Preço (R$)<input name="price" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(e.price)}" required></label>
+      <label>Categoria<select name="category">${CATS.map(c => `<option ${c === e.category ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>Link da foto (https://…)<input name="image_url" type="url" value="${esc(e.image_url)}"></label>
+      <label>Descrição<textarea name="description" rows="3">${esc(e.description)}</textarea></label>
+      <label class="chk"><input type="checkbox" name="active" ${e.active ? 'checked' : ''}>Aparece na loja</label>
+      <button class="btn">${editing ? 'Salvar alterações' : 'Adicionar produto'}</button>
+      ${editing ? '<button type="button" class="btn ghost" id="cancel">Cancelar edição</button>' : ''}
+    </form>
+    <h3>Produtos (${products.length})</h3>
+    ${products.map(p => `<div class="row">
+      ${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : '<div class="th">🧸</div>'}
+      <div class="i"><b>${esc(p.name)}</b><br><span class="mut">${esc(p.category)} · ${money(p.price)}${p.active ? '' : ' · oculto'}</span></div>
+      ${rowBtns(p.id, p.active)}</div>`).join('') || '<p class="mut">Nenhum produto ainda. Adicione o primeiro acima.</p>'}`,
+  bind() {
+    if ($('#cancel')) $('#cancel').onclick = () => { editing = null; admin(); };
+    $('#pf').onsubmit = ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      saveRow('products', {name:f.get('name'), price:+f.get('price') || 0, category:f.get('category'),
+        image_url:f.get('image_url') || null, description:f.get('description') || null, active:f.get('active') === 'on'},
+        editing, () => editing = null);
+    };
+    bindRows('products', products, it => editing = it);
+  }};
+}
+
+function secAgenda() {
+  const e = editAg || {title:'', event_date:'', event_time:'', location:'', description:'', active:true};
+  return {html: `
+    ${dbErr2 ? `<p class="err">${esc(dbErr2)}</p>` : ''}
+    <h3>${editAg ? 'Editar evento' : 'Novo evento'}</h3>
+    <form id="af">
+      <label>Título<input name="title" value="${esc(e.title)}" required></label>
+      <label>Data<input name="event_date" type="date" value="${esc(e.event_date)}" required></label>
+      <label>Horário (opcional)<input name="event_time" type="time" value="${esc(String(e.event_time || '').slice(0, 5))}"></label>
+      <label>Local (opcional)<input name="location" value="${esc(e.location)}"></label>
+      <label>Descrição (opcional)<textarea name="description" rows="3">${esc(e.description)}</textarea></label>
+      <label class="chk"><input type="checkbox" name="active" ${e.active ? 'checked' : ''}>Aparece na loja</label>
+      <button class="btn">${editAg ? 'Salvar alterações' : 'Adicionar evento'}</button>
+      ${editAg ? '<button type="button" class="btn ghost" id="cancel">Cancelar edição</button>' : ''}
+    </form>
+    <h3>Eventos (${events.length})</h3>
+    ${events.map(x => `<div class="row">
+      <div class="i"><b>${esc(x.title)}</b><br><span class="mut">${esc(new Date(x.event_date + 'T00:00:00').toLocaleDateString('pt-BR'))}${x.event_time ? ' às ' + esc(String(x.event_time).slice(0, 5)) : ''}${x.active ? '' : ' · oculto'}</span></div>
+      ${rowBtns(x.id, x.active)}</div>`).join('') || '<p class="mut">Nenhum evento ainda. Adicione o primeiro acima.</p>'}`,
+  bind() {
+    if ($('#cancel')) $('#cancel').onclick = () => { editAg = null; admin(); };
+    $('#af').onsubmit = ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      saveRow('agenda', {title:f.get('title'), event_date:f.get('event_date'), event_time:f.get('event_time') || null,
+        location:f.get('location') || null, description:f.get('description') || null, active:f.get('active') === 'on'},
+        editAg, () => editAg = null);
+    };
+    bindRows('agenda', events, it => editAg = it);
+  }};
+}
+
+function secRedes() {
+  const e = editSo || {platform:'Instagram', url:'', label:'', active:true};
+  return {html: `
+    ${dbErr2 ? `<p class="err">${esc(dbErr2)}</p>` : ''}
+    <h3>${editSo ? 'Editar rede social' : 'Nova rede social'}</h3>
+    <form id="rf">
+      <label>Rede<select name="platform">${PLATS.map(c => `<option ${c === e.platform ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>Link ou número de WhatsApp<input name="url" value="${esc(e.url)}" required><span class="hint">Ex.: https://instagram.com/seuperfil ou 5511999998888</span></label>
+      <label>Texto do botão (opcional)<input name="label" value="${esc(e.label)}" placeholder="Ex.: @fehdubsstore"></label>
+      <label class="chk"><input type="checkbox" name="active" ${e.active ? 'checked' : ''}>Aparece na loja</label>
+      <button class="btn">${editSo ? 'Salvar alterações' : 'Adicionar rede'}</button>
+      ${editSo ? '<button type="button" class="btn ghost" id="cancel">Cancelar edição</button>' : ''}
+    </form>
+    <h3>Redes sociais (${socials.length})</h3>
+    ${socials.map(x => `<div class="row">
+      <div class="th" aria-hidden="true">${ICONS[x.platform] || '🔗'}</div>
+      <div class="i"><b>${esc(x.label || x.platform)}</b><br><span class="mut">${esc(x.url)}${x.active ? '' : ' · oculto'}</span></div>
+      ${rowBtns(x.id, x.active)}</div>`).join('') || '<p class="mut">Nenhuma rede ainda. Adicione a primeira acima.</p>'}`,
+  bind() {
+    if ($('#cancel')) $('#cancel').onclick = () => { editSo = null; admin(); };
+    $('#rf').onsubmit = ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      saveRow('socials', {platform:f.get('platform'), url:normUrl(f.get('url')), label:f.get('label') || null,
+        active:f.get('active') === 'on'}, editSo, () => editSo = null);
+    };
+    bindRows('socials', socials, it => editSo = it);
+  }};
+}
+
+async function admin() {
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return loginView();
+  const SECS = {loja:secLoja, produtos:secProdutos, agenda:secAgenda, redes:secRedes};
+  const NAMES = [['loja', 'Loja'], ['produtos', 'Produtos'], ['agenda', 'Agenda'], ['redes', 'Redes sociais']];
+  const sec = SECS[admTab]();
+  $('#app').innerHTML = `
+  <section class="box wide">
+    <div class="r" style="margin:0 0 6px"><h2 style="margin:0">Painel</h2>
+      <span class="a" style="display:flex;gap:8px"><a class="btn ghost" href="#">Ver loja</a><button class="btn ghost" id="out">Sair</button></span></div>
+    <nav class="tabs" aria-label="Seções do painel">${NAMES.map(([k, n]) => `<button class="chip ${k === admTab ? 'on' : ''}" data-at="${k}">${n}</button>`).join('')}</nav>
+    ${sec.html}
+  </section>`;
+  $('#out').onclick = async () => { await sb.auth.signOut(); editing = editAg = editSo = null; location.hash = ''; render(); };
+  document.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { admTab = b.dataset.at; admin(); });
+  sec.bind();
+}
+
+function loginView() {
+  $('#app').innerHTML = `<section class="box"><h2>Entrar</h2>
+    <form id="lf">
+      <label>E-mail<input id="em" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Entrar</button><p id="err" class="err" role="alert"></p>
+    </form><p><a href="#">Voltar para a loja</a></p></section>`;
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({email:$('#em').value.trim(), password:$('#pw').value});
+    if (error) $('#err').textContent = 'E-mail ou senha incorretos.'; else admin();
+  };
+}
+
+load().then(render);
+</script>
+</body>
+</html>
