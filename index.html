@@ -37,12 +37,23 @@
         box-shadow: 0 0 0 16px rgba(236, 72, 153, 0);
       }
     }
+    /* Custom Scrollbar for Cart */
+    .cart-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cart-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 12, 28, 0.6);
+    }
+    .cart-scroll::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.4);
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="selection:bg-pink-500 selection:text-white">
 
   <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-card bg-opacity-80 border-b border-purple-900/40">
+  <header class="fixed top-0 left-0 right-0 z-40 glass-card bg-opacity-80 border-b border-purple-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#inicio" class="flex items-center gap-3">
         <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-500 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-pink-500/30">F</span>
@@ -57,6 +68,12 @@
       </nav>
 
       <div class="flex items-center gap-3">
+        <!-- Carrinho Trigger na Navbar -->
+        <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-purple-900/40 text-pink-400 hover:bg-pink-600 hover:text-white transition flex items-center gap-2 border border-purple-800/40 shadow-md">
+          <i class="fas fa-shopping-bag text-base"></i>
+          <span id="navCartCount" class="w-5 h-5 rounded-full bg-pink-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
         <a href="https://www.instagram.com/feh.dubs/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-purple-900/40 flex items-center justify-center text-pink-400 hover:bg-pink-600 hover:text-white transition" title="Instagram @feh.dubs">
           <i class="fab fa-instagram"></i>
         </a>
@@ -86,6 +103,9 @@
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="#dublagens" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-pink-500/25 hover:opacity-95 transition">
             <i class="fas fa-play mr-2"></i> OUVIR DUBLAGENS
+          </a>
+          <a href="#loja" class="px-7 py-3.5 rounded-xl bg-pink-600/30 border border-pink-500/40 text-pink-300 font-bold text-sm tracking-wide hover:bg-pink-600 hover:text-white transition">
+            <i class="fas fa-shopping-bag mr-2"></i> VER PRODUTOS
           </a>
           <a href="#galeria" class="px-7 py-3.5 rounded-xl glass-card text-purple-200 font-bold text-sm tracking-wide hover:bg-purple-900/30 transition">
             <i class="fas fa-tshirt mr-2"></i> CLOSET & FOTOS
@@ -239,7 +259,6 @@
 
       <!-- Grelha de Personagens -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Sol -->
         <div onclick="playVoice('Sol', 'O Incrível Circo Digital', 'Bem-vindos ao incrível circo digital! Onde nada faz muito sentido!', 740)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-pink-400 uppercase">Animação Web</span>
@@ -251,7 +270,6 @@
           </div>
         </div>
 
-        <!-- Shijima Mei -->
         <div onclick="playVoice('Shijima Mei', 'Toilet-Bound Hanako-kun', 'Eu desenho o mundo como ele deveria ser...', 580)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-purple-400 uppercase">Anime</span>
@@ -263,7 +281,6 @@
           </div>
         </div>
 
-        <!-- Fiore -->
         <div onclick="playVoice('Fiore', 'Acampamento Desventura', 'Você realmente achou que podia confiar em mim? Tão ingênuo...', 820)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-red-400 uppercase">Série Animada</span>
@@ -275,7 +292,6 @@
           </div>
         </div>
 
-        <!-- Shierra -->
         <div onclick="playVoice('Shierra', 'Mushoku Tensei', 'Tome cuidado neste labirinto, magias antigas espreitam.', 640)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-indigo-400 uppercase">Anime / Isekai</span>
@@ -287,7 +303,6 @@
           </div>
         </div>
 
-        <!-- Muffy -->
         <div onclick="playVoice('Muffy', 'Helluva Boss', 'Se mexer com o meu show, vai ver o que acontece!', 880)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-yellow-400 uppercase">Animação Geek</span>
@@ -299,7 +314,6 @@
           </div>
         </div>
 
-        <!-- Nekoma Hirune -->
         <div onclick="playVoice('Nekoma Hirune', 'VTuber Legend', 'Kon-hiru! O canal de lives mais enérgico acabou de começar!', 910)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
             <span class="text-xs font-bold text-green-400 uppercase">VTuber / Comédia</span>
@@ -324,7 +338,6 @@
       </div>
 
       <div class="space-y-4 max-w-4xl mx-auto">
-        <!-- Evento 1 -->
         <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="flex items-center gap-5">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-700 flex flex-col items-center justify-center text-white text-center font-bold">
@@ -337,12 +350,11 @@
               <p class="text-xs text-gray-400">Pavilhão Anhembi, São Paulo • Palco Principal (15:00 - 18:00)</p>
             </div>
           </div>
-          <button onclick="alert('Lembrete anotado para o Anime Friends!')" class="px-5 py-2.5 rounded-xl bg-purple-900/50 hover:bg-pink-600 text-white font-bold text-xs transition">
+          <button onclick="showToast('Lembrete agendado para o Anime Friends!')" class="px-5 py-2.5 rounded-xl bg-purple-900/50 hover:bg-pink-600 text-white font-bold text-xs transition">
             <i class="far fa-bell mr-1"></i> Notificar
           </button>
         </div>
 
-        <!-- Evento 2 -->
         <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="flex items-center gap-5">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 flex flex-col items-center justify-center text-white text-center font-bold">
@@ -360,7 +372,6 @@
           </a>
         </div>
 
-        <!-- Evento 3 -->
         <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="flex items-center gap-5">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-700 flex flex-col items-center justify-center text-white text-center font-bold">
@@ -373,7 +384,7 @@
               <p class="text-xs text-gray-400">São Paulo Expo • Meet & Greet das 14h às 17h</p>
             </div>
           </div>
-          <button onclick="alert('Lembrete agendado para a CCXP!')" class="px-5 py-2.5 rounded-xl bg-purple-900/50 hover:bg-cyan-600 text-white font-bold text-xs transition">
+          <button onclick="showToast('Lembrete agendado para a CCXP!')" class="px-5 py-2.5 rounded-xl bg-purple-900/50 hover:bg-cyan-600 text-white font-bold text-xs transition">
             <i class="far fa-bell mr-1"></i> Notificar
           </button>
         </div>
@@ -387,13 +398,13 @@
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">Loja Oficial</span>
         <h2 class="text-3xl sm:text-4xl font-black font-display text-white mt-2">COLECIONÁVEIS & MERCH</h2>
-        <p class="text-gray-400 text-sm mt-3">Produtos desenhados e autografados pela Feh Dubs.</p>
+        <p class="text-gray-400 text-sm mt-3">Adicione os produtos ao carrinho e conclua o pedido interativamente.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Item 1 -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-pink-400 mb-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-pink-500/40 transition">
+          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-pink-400 mb-4 group-hover:scale-105 transition">
             <i class="fas fa-tshirt"></i>
           </div>
           <div>
@@ -401,44 +412,44 @@
             <p class="text-xs text-gray-400 mt-1">Algodão pesado com bordado de ondas sonoras.</p>
             <p class="text-pink-400 font-extrabold text-lg mt-3">R$ 189,90</p>
           </div>
-          <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition">
-            Comprar Agora
+          <button onclick="addToCart(1, 'Moletom Studio Vocal 48kHz', 189.90, 'fa-tshirt', 'text-pink-400')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
+            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
           </button>
         </div>
 
         <!-- Item 2 -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-cyan-400 mb-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-cyan-500/40 transition">
+          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-cyan-400 mb-4 group-hover:scale-105 transition">
             <i class="fas fa-mug-hot"></i>
           </div>
           <div>
             <h4 class="font-bold text-white">Caneca Cerâmica Feh Dubs</h4>
-            <p class="text-xs text-gray-400 mt-1">Acabamento preto mate com ilustração de microfone retrô.</p>
+            <p class="text-xs text-gray-400 mt-1">Acabamento preto mate com microfone retrô.</p>
             <p class="text-pink-400 font-extrabold text-lg mt-3">R$ 54,90</p>
           </div>
-          <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition">
-            Comprar Agora
+          <button onclick="addToCart(2, 'Caneca Cerâmica Feh Dubs', 54.90, 'fa-mug-hot', 'text-cyan-400')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
+            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
           </button>
         </div>
 
         <!-- Item 3 -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-yellow-400 mb-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-yellow-500/40 transition">
+          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-yellow-400 mb-4 group-hover:scale-105 transition">
             <i class="fas fa-star"></i>
           </div>
           <div>
             <h4 class="font-bold text-white">Conjunto de Pins Metálicos</h4>
-            <p class="text-xs text-gray-400 mt-1">3 pins esmaltados com formato de estrela e balão de fala.</p>
+            <p class="text-xs text-gray-400 mt-1">3 pins esmaltados com formato de estrela e fala.</p>
             <p class="text-pink-400 font-extrabold text-lg mt-3">R$ 39,90</p>
           </div>
-          <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition">
-            Comprar Agora
+          <button onclick="addToCart(3, 'Conjunto de Pins Metálicos', 39.90, 'fa-star', 'text-yellow-400')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
+            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
           </button>
         </div>
 
         <!-- Item 4 -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-purple-400 mb-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-purple-500/40 transition">
+          <div class="w-full h-44 rounded-xl bg-purple-950/60 flex items-center justify-center text-5xl text-purple-400 mb-4 group-hover:scale-105 transition">
             <i class="fas fa-scroll"></i>
           </div>
           <div>
@@ -446,8 +457,8 @@
             <p class="text-xs text-gray-400 mt-1">Edição limitada impressa em papel couché de alta gramagem.</p>
             <p class="text-pink-400 font-extrabold text-lg mt-3">R$ 69,90</p>
           </div>
-          <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition">
-            Comprar Agora
+          <button onclick="addToCart(4, 'Póster Holográfico Autografado', 69.90, 'fa-scroll', 'text-purple-400')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
+            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
           </button>
         </div>
       </div>
@@ -466,6 +477,69 @@
       <div class="mt-6 pt-4 border-t border-purple-800/40 flex justify-end">
         <button onclick="closeLookDetail()" class="px-5 py-2 rounded-xl bg-pink-600 text-white text-xs font-bold">Fechar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DO CARRINHO DE COMPRAS FUNCIONAL -->
+  <div id="cartBackdrop" onclick="toggleCart()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[420px] z-50 bg-[#120f22] border-l border-purple-800/40 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+    <!-- Header do Carrinho -->
+    <div class="p-6 border-b border-purple-900/40 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-lg">Seu Carrinho</h3>
+          <p class="text-xs text-gray-400" id="cartItemSubtitle">0 itens adicionados</p>
+        </div>
+      </div>
+      <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-purple-900/40 text-gray-400 hover:text-white hover:bg-pink-600 transition flex items-center justify-center">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Lista de Itens do Carrinho -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-4 cart-scroll">
+      <!-- Inserido dinamicamente via JS -->
+    </div>
+
+    <!-- Rodapé do Carrinho com Totais e Checkout -->
+    <div class="p-6 border-t border-purple-900/40 bg-[#0e0c1b] space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-gray-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-medium text-white">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Frete</span>
+          <span class="text-emerald-400 font-semibold uppercase text-xs">Grátis para todo o Brasil</span>
+        </div>
+        <div class="border-t border-purple-900/40 pt-2 flex justify-between text-base font-extrabold text-white">
+          <span>Total</span>
+          <span id="cartTotal" class="text-pink-400 text-xl font-black font-display">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="clearCart()" class="py-3 px-4 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/20 text-xs font-bold transition flex items-center justify-center gap-1.5">
+          <i class="fas fa-trash-alt"></i> Limpar
+        </button>
+        <button onclick="checkoutCart()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold shadow-lg shadow-pink-500/25 hover:opacity-95 transition flex items-center justify-center gap-1.5">
+          <i class="fas fa-check-circle"></i> Finalizar Pedido
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card bg-[#17132c] border border-pink-500/40 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm text-white">
+      <div class="w-7 h-7 rounded-full bg-pink-500 flex items-center justify-center text-xs">
+        <i class="fas fa-check"></i>
+      </div>
+      <span id="toastMessage">Produto adicionado ao carrinho!</span>
     </div>
   </div>
 
@@ -560,6 +634,164 @@
         document.getElementById('currentVoiceName').innerText = file.name;
         document.getElementById('currentVoiceLine').innerText = 'A reproduzir faixa local carregada...';
       }
+    }
+
+    /* ========================================================
+       CARRINHO DE COMPRAS FUNCIONAL COM PERSISTÊNCIA EM MEMÓRIA
+       ======================================================== */
+    let cart = [];
+
+    function toggleCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      } else {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+        renderCart();
+      }
+    }
+
+    function addToCart(id, name, price, iconClass, colorClass) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: id,
+          name: name,
+          price: price,
+          iconClass: iconClass,
+          colorClass: colorClass,
+          quantity: 1
+        });
+      }
+      updateCartUI();
+      showToast(`${name} adicionado ao carrinho!`);
+    }
+
+    function changeQuantity(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      renderCart();
+      showToast('Item removido do carrinho.');
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      updateCartUI();
+      renderCart();
+      showToast('Carrinho limpo.');
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+      document.getElementById('navCartCount').innerText = totalItems;
+      document.getElementById('cartItemSubtitle').innerText = `${totalItems} ${totalItems === 1 ? 'item adicionado' : 'itens adicionados'}`;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-64 flex flex-col items-center justify-center text-center text-gray-400 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-purple-950/80 flex items-center justify-center text-2xl text-purple-400">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <p class="font-bold text-white text-base">O seu carrinho está vazio</p>
+            <p class="text-xs text-gray-400 max-w-xs">Explore os produtos e colecionáveis oficiais da Feh Dubs e adicione-os aqui!</p>
+          </div>
+        `;
+        document.getElementById('cartSubtotal').innerText = 'R$ 0,00';
+        document.getElementById('cartTotal').innerText = 'R$ 0,00';
+        return;
+      }
+
+      let subtotal = 0;
+      let html = '';
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        html += `
+          <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3 border-purple-900/30">
+            <div class="w-12 h-12 rounded-xl bg-purple-950/80 flex items-center justify-center text-2xl ${item.colorClass} shrink-0">
+              <i class="fas ${item.iconClass}"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-white text-xs truncate">${item.name}</h4>
+              <p class="text-pink-400 text-xs font-bold mt-0.5">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+              
+              <!-- Controles de Quantidade -->
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="changeQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-purple-900/40 text-gray-300 hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-xs font-bold">-</button>
+                <span class="text-xs font-bold text-white px-1.5">${item.quantity}</span>
+                <button onclick="changeQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-purple-900/40 text-gray-300 hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-xs font-bold">+</button>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-bold text-white text-sm font-display">R$ ${itemTotal.toFixed(2).replace('.', ',')}</p>
+              <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-red-400 text-xs mt-2 transition" title="Remover">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      const formattedTotal = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('cartSubtotal').innerText = formattedTotal;
+      document.getElementById('cartTotal').innerText = formattedTotal;
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast('Adicione produtos antes de finalizar!');
+        return;
+      }
+      const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalValue = document.getElementById('cartTotal').innerText;
+      alert(`🎉 Pedido Finalizado com Sucesso!
+
+Itens: ${totalItems}
+Total: ${totalValue}
+
+Obrigado por apoiar a Feh Dubs! O comprovativo e rastreio simulados foram enviados.`);
+      cart = [];
+      updateCartUI();
+      renderCart();
+      toggleCart();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
     }
   </script>
 </body>
