@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -47,6 +46,14 @@
     .cart-scroll::-webkit-scrollbar-thumb {
       background: rgba(168, 85, 247, 0.4);
       border-radius: 9999px;
+    }
+    /* Efeito 3D Interativo / Paralaxe */
+    .hero-3d-wrapper {
+      perspective: 1000px;
+    }
+    .hero-3d-card {
+      transition: transform 0.1s ease-out;
+      transform-style: preserve-3d;
     }
   </style>
 </head>
@@ -137,8 +144,8 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 relative flex justify-center">
-        <div class="relative w-80 sm:w-96 rounded-3xl overflow-hidden glass-card p-3 shadow-2xl shadow-purple-900/30">
+      <div class="lg:col-span-5 relative flex justify-center hero-3d-wrapper">
+        <div class="hero-3d-card relative w-80 sm:w-96 rounded-3xl overflow-hidden glass-card p-3 shadow-2xl shadow-purple-900/30 cursor-pointer" id="hero3DCard">
           <img id="heroImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" alt="Feh Dubs" class="w-full h-[460px] object-cover rounded-2xl transition duration-500">
           <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-card bg-opacity-90">
             <div class="flex items-center justify-between">
@@ -672,7 +679,7 @@
             <p class="text-xs text-gray-400 mt-1 leading-relaxed">${prod.desc}</p>
             <p class="text-pink-400 font-extrabold text-lg mt-3">R$ ${prod.price.toFixed(2).replace('.', ',')}</p>
           </div>
-          <button onclick="addToCart(${prod.id}, '${prod.name.replace(/'/g, "\'")}', ${prod.price}, '${prod.iconClass}', '${prod.colorClass}', '${prod.image ? prod.image.replace(/'/g, "\'") : ''}')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
+          <button onclick="addToCart(${prod.id}, '${prod.name.replace(/'/g, "'")}', ${prod.price}, '${prod.iconClass}', '${prod.colorClass}', '${prod.image ? prod.image.replace(/'/g, "'") : ''}')" class="w-full mt-4 py-2.5 rounded-xl bg-pink-600 text-white text-xs font-bold hover:bg-pink-500 transition flex items-center justify-center gap-2">
             <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
           </button>
         </div>
@@ -1150,6 +1157,31 @@ Obrigado por apoiar a Feh Dubs! O comprovativo simulado foi registrado.`);
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 3000);
+    }
+  </script>
+  <script>
+    /* 3D Tilt Effect for Hero Card */
+    const heroCard = document.getElementById('hero3DCard');
+    if (heroCard) {
+      heroCard.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = -((y - centerY) / centerY) * 12;
+        const rotateY = ((x - centerX) / centerX) * 12;
+        heroCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
+
+      heroCard.addEventListener('mouseleave', () => {
+        heroCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        heroCard.style.transition = 'transform 0.5s ease-in-out';
+      });
+
+      heroCard.addEventListener('mouseenter', () => {
+        heroCard.style.transition = 'none';
+      });
     }
   </script>
 </body>
