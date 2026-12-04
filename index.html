@@ -88,7 +88,53 @@
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
         <a href="#galeria" class="hover:text-pink-400 transition">FOTOS & CLOSET</a>
-        
+        <a href="#dublagens" class="hover:text-pink-400 transition">DUBLAGENS</a>
+        <a href="#agenda" class="hover:text-pink-400 transition">AGENDA</a>
+        <a href="#loja" class="hover:text-pink-400 transition">PRODUTOS</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Botão Admin rápido na navbar (aparece apenas quando em /#admin) -->
+        <button id="navAdminBtn" onclick="openProductModal()" class="hidden p-2.5 rounded-xl bg-pink-600/30 text-pink-300 border border-pink-500/50 hover:bg-pink-600 hover:text-white transition flex items-center gap-1.5 text-xs font-bold" title="Adicionar ou Gerenciar Produtos">
+          <i class="fas fa-tools"></i> Painel Admin
+        </button>
+
+        <!-- Carrinho Trigger na Navbar -->
+        <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-purple-900/40 text-pink-400 hover:bg-pink-600 hover:text-white transition flex items-center gap-2 border border-purple-800/40 shadow-md">
+          <i class="fas fa-shopping-bag text-base"></i>
+          <span id="navCartCount" class="w-5 h-5 rounded-full bg-pink-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <a href="https://www.instagram.com/feh.dubs/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-purple-900/40 flex items-center justify-center text-pink-400 hover:bg-pink-600 hover:text-white transition" title="Instagram @feh.dubs">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@feh.dubs" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-purple-900/40 flex items-center justify-center text-cyan-400 hover:bg-cyan-500 hover:text-black transition" title="TikTok @feh.dubs">
+          <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.youtube.com/@FehDubs" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-purple-900/40 flex items-center justify-center text-red-400 hover:bg-red-600 hover:text-white transition" title="YouTube @FehDubs">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="relative pt-32 pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span> Atriz, Dubladora & Gamer
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black font-display leading-tight tracking-tight text-white editable-field" id="siteHeroTitle">
+          A VOZ POR TRÁS DOS SEUS <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400">PERSONAGENS</span> FAVORITOS.
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-xl font-light leading-relaxed editable-field" id="siteHeroDesc">
+          Bem-vindo ao espaço oficial de Fernanda Buchele (Feh Dubs). Explore o acervo interativo de looks, a mesa de som de vozes oficiais, a agenda de eventos ao vivo e a loja exclusiva de colecionáveis.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#dublagens" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-pink-500/25 hover:opacity-95 transition">
+            <i class="fas fa-play mr-2"></i> OUVIR DUBLAGENS
+          </a>
           <a href="#loja" class="px-7 py-3.5 rounded-xl bg-pink-600/30 border border-pink-500/40 text-pink-300 font-bold text-sm tracking-wide hover:bg-pink-600 hover:text-white transition">
             <i class="fas fa-shopping-bag mr-2"></i> VER PRODUTOS
           </a>
@@ -205,125 +251,104 @@
   </section>
 
   <!-- DUBLAGENS & PERSONAGENS -->
-  <section id="dublagens" class="py-24 bg-[#0d0a1b]">
+  <section id="dublagens" class="py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">Voz & Emoção</span>
-        <h2 class="text-3xl sm:text-4xl font-black font-display text-white mt-2">PERSONAGENS & FALAS MARCANTES</h2>
-        <p class="text-gray-400 text-sm mt-3">Conheça as personagens icônicas dubladas por Feh Dubs, suas origens e suas falas mais marcantes.</p>
+        <h2 class="text-3xl sm:text-4xl font-black font-display text-white mt-2">PERSONAGENS & SOUNDBOARD</h2>
+        <p class="text-gray-400 text-sm mt-3">Clique para ouvir as falas e tonalidades de voz interpretadas pela Feh Dubs.</p>
+      </div>
+
+      <!-- Player central -->
+      <div class="glass-card rounded-2xl p-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-6 border-pink-500/30">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-500/20">
+            <i id="playBtnIcon" class="fas fa-headphones"></i>
+          </div>
+          <div>
+            <p class="text-xs text-pink-400 font-bold uppercase">Personagem em Reprodução</p>
+            <h3 id="currentVoiceName" class="text-lg font-black text-white">Sol - O Incrível Circo Digital</h3>
+            <p id="currentVoiceLine" class="text-xs text-gray-400 italic">"Bem-vindos ao incrível circo digital! Onde tudo pode acontecer!"</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="stopVoice()" class="px-5 py-2.5 rounded-xl bg-purple-950/60 border border-purple-800 text-gray-300 text-xs font-bold hover:bg-purple-900 transition">
+            <i class="fas fa-stop mr-1.5"></i> PARAR
+          </button>
+          <label class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold cursor-pointer shadow-md hover:opacity-90 transition">
+            <i class="fas fa-upload mr-1.5"></i> CARREGAR MP3
+            <input type="file" accept="audio/*" class="hidden" onchange="loadCustomAudio(event)">
+          </label>
+        </div>
       </div>
 
       <!-- Grelha de Personagens -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Personagem 1 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div onclick="playVoice('Sol', 'O Incrível Circo Digital', 'Bem-vindos ao incrível circo digital! Onde nada faz muito sentido!', 740)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-bold uppercase tracking-wider">Animação Web</span>
-              <i class="fas fa-microphone-alt text-pink-400/60 group-hover:text-pink-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-pink-300 transition">Sol</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">O Incrível Circo Digital</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Bem-vindos ao incrível circo digital! Onde nada faz muito sentido, mas a diversão nunca acaba!"
-            </div>
+            <span class="text-xs font-bold text-pink-400 uppercase">Animação Web</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-pink-300">Sol</h4>
+            <p class="text-xs text-gray-400">O Incrível Circo Digital</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Interpretação marcante com carisma e muita energia no universo indie animado.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-pink-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
 
-        <!-- Personagem 2 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+        <div onclick="playVoice('Shijima Mei', 'Toilet-Bound Hanako-kun', 'Eu desenho o mundo como ele deveria ser...', 580)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">Anime</span>
-              <i class="fas fa-microphone-alt text-purple-400/60 group-hover:text-purple-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-purple-300 transition">Shijima Mei</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">Hanako-kun e os Mistérios da Kamome Academy</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Eu desenho o mundo exatamente como ele deveria ser... onde ninguém precisa sofrer na solidão."
-            </div>
+            <span class="text-xs font-bold text-purple-400 uppercase">Anime</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-purple-300">Shijima Mei</h4>
+            <p class="text-xs text-gray-400">Hanako-kun e os Mistérios</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Tom misterioso e emocional, marcando presença em produções de grande sucesso otaku.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-purple-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
 
-        <!-- Personagem 3 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+        <div onclick="playVoice('Fiore', 'Acampamento Desventura', 'Você realmente achou que podia confiar em mim? Tão ingênuo...', 820)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wider">Série Animada</span>
-              <i class="fas fa-microphone-alt text-red-400/60 group-hover:text-red-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-red-300 transition">Fiore</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">Acampamento Desventura</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Você realmente achou que podia confiar em mim? Tão ingênuo... agora aguente as consequências!"
-            </div>
+            <span class="text-xs font-bold text-red-400 uppercase">Série Animada</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-red-300">Fiore</h4>
+            <p class="text-xs text-gray-400">Acampamento Desventura</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Personalidade astuta e marcante, trazendo muita intensidade para a dublagem de reality animado.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-red-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
 
-        <!-- Personagem 4 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+        <div onclick="playVoice('Shierra', 'Mushoku Tensei', 'Tome cuidado neste labirinto, magias antigas espreitam.', 640)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-bold uppercase tracking-wider">Anime / Isekai</span>
-              <i class="fas fa-microphone-alt text-indigo-400/60 group-hover:text-indigo-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-indigo-300 transition">Shierra</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">Mushoku Tensei</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Tome muito cuidado neste labirinto... magias antigas e perigosas espreitam cada um de nossos passos."
-            </div>
+            <span class="text-xs font-bold text-indigo-400 uppercase">Anime / Isekai</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-indigo-300">Shierra</h4>
+            <p class="text-xs text-gray-400">Mushoku Tensei</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Interpretação imersiva e detalhada em um dos universos de fantasia mais aclamados.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-indigo-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
 
-        <!-- Personagem 5 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+        <div onclick="playVoice('Muffy', 'Helluva Boss', 'Se mexer com o meu show, vai ver o que acontece!', 880)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-bold uppercase tracking-wider">Animação Independente</span>
-              <i class="fas fa-microphone-alt text-yellow-400/60 group-hover:text-yellow-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-yellow-300 transition">Muffy</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">Helluva Boss</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Se você mexer com o meu show, vai ver o que acontece com quem estraga a minha diversão!"
-            </div>
+            <span class="text-xs font-bold text-yellow-400 uppercase">Animação Geek</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-yellow-300">Muffy</h4>
+            <p class="text-xs text-gray-400">Helluva Boss</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Voz expressiva e cheia de atitude em produções de grande alcance internacional.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-yellow-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
 
-        <!-- Personagem 6 -->
-        <div class="glass-card p-6 rounded-3xl border border-purple-500/20 hover:border-pink-500/40 transition flex flex-col justify-between group">
+        <div onclick="playVoice('Nekoma Hirune', 'VTuber Legend', 'Kon-hiru! O canal de lives mais enérgico acabou de começar!', 910)" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-500/50 transition flex items-center justify-between group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Webcomic / Fandub</span>
-              <i class="fas fa-microphone-alt text-cyan-400/60 group-hover:text-cyan-400 transition"></i>
-            </div>
-            <h3 class="text-xl font-bold font-display text-white group-hover:text-cyan-300 transition">Personagens Fandub</h3>
-            <p class="text-xs text-purple-300 font-semibold mb-4">Projetos Especiais & Webtoons</p>
-            <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-900/40 italic text-gray-300 text-sm mb-4">
-              "Mesmo que o mundo pareça desabar à nossa volta, eu prometo que vou te proteger até o fim!"
-            </div>
+            <span class="text-xs font-bold text-green-400 uppercase">VTuber / Comédia</span>
+            <h4 class="font-bold text-white text-base mt-1 group-hover:text-green-300">Nekoma Hirune</h4>
+            <p class="text-xs text-gray-400">VTuber Legend</p>
           </div>
-          <div class="text-[11px] text-gray-400 font-light border-t border-purple-900/30 pt-3">
-            Dedicatória e versatilidade em dublagens independentes para a comunidade geek.
+          <div class="w-10 h-10 rounded-full bg-purple-900/40 flex items-center justify-center text-green-400 group-hover:bg-pink-500 group-hover:text-white transition">
+            <i class="fas fa-play text-xs"></i>
           </div>
         </div>
-
       </div>
     </div>
   </section>
